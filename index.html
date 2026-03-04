@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sem Limites</title>
+  <link rel="stylesheet" href="homenagem.css" />
+</head>
+<body>
+  <main class="tribute-app" id="appRoot">
+    <header class="hero-header">
+      <h1>Experimento</h1>
+      <p>
+        Arraste as formas geométricas para a imagem do meio (spoiler: nenhuma consegue caber),
+        aperte no número que vier depois de você arrastar a bola
+      </p>
+    </header>
+
+    <section class="interactive-stage" aria-label="Área interativa principal">
+      <aside class="shape-panel" aria-label="Artefatos geométricos">
+        <h2>Artefatos</h2>
+        <p class="shape-tip">Tente encaixar no quadro central.</p>
+        <div class="shape-list" id="shapeList">
+          <button class="shape shape-square" draggable="true" data-shape="Quadrado">■</button>
+          <button class="shape shape-triangle" draggable="true" data-shape="Triângulo">▲</button>
+          <button class="shape shape-circle" draggable="true" data-shape="Círculo">●</button>
+          <button class="shape shape-hex" draggable="true" data-shape="Hexágono">⬢</button>
+        </div>
+      </aside>
+
+      <section class="center-stage" aria-label="Imagem principal e medição">
+        <div class="media-dropzone" id="dropZone" role="img" aria-label="Imagem principal da homenagem">
+          <img
+            id="tributeImage"
+            src="foto.jpg"
+            alt="Imagem central da homenagem"
+          />
+          <video id="tributeVideo" playsinline muted loop preload="metadata">
+            <source src="video.mp4" type="video/mp4" />
+          </video>
+          <p class="drop-hint" id="dropHint">Hmmm tente de novo</p>
+        </div>
+
+        <div class="measurement-zone">
+          <p class="measurement-instruction">Arraste a régua até o centro para medir a beleza</p>
+          <div class="ruler-track" id="rulerTrack">
+            <div class="center-mark" aria-hidden="true"></div>
+            <div class="ruler" id="ruler" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+              <span>📏 Régua</span>
+            </div>
+          </div>
+          <p class="measure-readout" id="measureReadout">Medição: aguardando início…</p>
+        </div>
+      </section>
+    </section>
+
+    <button class="ten-button" id="tenButton" type="button" aria-label="Número 10">10</button>
+
+    <section class="final-screen" id="finalScreen" aria-hidden="true">
+      <div class="floating-numbers" id="floatingNumbers" aria-hidden="true"></div>
+      <article class="message-card">
+        <h2>Para você</h2>
+        <p id="typedMessage" class="typed-message"></p>
+      </article>
+    </section>
+  </main>
+
+  <script src="homenagem.js"></script>
+</body>
+</html>
